@@ -60,6 +60,10 @@ needs `debhelper` as well:
     make deb
     sudo apt install ../sector9_*.deb
 
+`make appimage` builds an AppImage, one file that runs on most Linux
+systems without installing anything.  It builds its own SDL2 and
+SDL2_mixer to bundle; `tools/appimage.sh` lists what it needs.
+
 Controls
 --------
 

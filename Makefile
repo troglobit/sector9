@@ -47,6 +47,9 @@ uninstall:
 deb:
 	dpkg-buildpackage -b -us -uc
 
+appimage:
+	tools/appimage.sh
+
 # The icons in data/icons are checked in.  This draws them again with the
 # game's own --icon hook; it needs ImageMagick for the PNGs.
 icons: sector9
@@ -76,4 +79,4 @@ voices: tools/vocoder
 	mkdir -p voice
 	set -e; for w in $(WORDS); do tools/voice.sh $(VOICE) $$w; done
 
-.PHONY: all install uninstall deb icons clean voices
+.PHONY: all install uninstall deb appimage icons clean voices
