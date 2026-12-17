@@ -116,8 +116,9 @@ static int stored(const char *name, int value)
 
 int main(int argc, char *argv[])
 {
-	/* the long-only options are test hooks: frame limit, screenshot, start row and sector */
-	enum { OPT_FRAMES = 256, OPT_SHOT, OPT_ROW, OPT_SECTOR };
+	/* the long-only options are test hooks: frame limit, screenshot, start row and
+	 * sector, and the icon in a given size, saved with --shot */
+	enum { OPT_FRAMES = 256, OPT_SHOT, OPT_ROW, OPT_SECTOR, OPT_ICON };
 	static const struct option opts[] = {
 		{ "boss",       required_argument, NULL, 'b' },
 		{ "demo",       no_argument,       NULL, 'd' },
@@ -128,13 +129,15 @@ int main(int argc, char *argv[])
 		{ "shot",       required_argument, NULL, OPT_SHOT },
 		{ "row",        required_argument, NULL, OPT_ROW },
 		{ "sector",     required_argument, NULL, OPT_SECTOR },
+		{ "icon",       required_argument, NULL, OPT_ICON },
 		{ 0 }
 	};
 	int fullscreen = 0, demo = 0, frames = 0, row = 0, sector = 1, paused = 0, mouse = 0, notice = 0, hi = 0, run = 1;
-	int direct = -1, c;
+	int direct = -1, icon = 0, c;
 	char note[32] = "";
 	const char *shot = NULL;
 	SDL_Window *win;
+	SDL_Surface *ico;
 	SDL_Renderer *ren;
 	Uint64 prev;
 	double acc = 0;
@@ -173,12 +176,23 @@ int main(int argc, char *argv[])
 		case OPT_SECTOR:
 			sector = atoi(optarg);
 			break;
+		case OPT_ICON:
+			icon = atoi(optarg);
+			break;
 		default:
 			return usage(1);
 		}
 	}
 	if (optind < argc)
 		return usage(1);
+	if (icon > 0) {
+		int rc;
+
+		ico = gfx_icon(icon);
+		rc = !ico || !shot || SDL_SaveBMP(ico, shot);
+		SDL_FreeSurface(ico);
+		return rc;
+	}
 
 	if (SDL_Init(SDL_INIT_VIDEO)) {
 		fprintf(stderr, "SDL_Init: %s\n", SDL_GetError());
@@ -193,6 +207,12 @@ int main(int argc, char *argv[])
 	if (!win) {
 		fprintf(stderr, "SDL_CreateWindow: %s\n", SDL_GetError());
 		return 1;
+	}
+
+	ico = gfx_icon(64);
+	if (ico) {
+		SDL_SetWindowIcon(win, ico);
+		SDL_FreeSurface(ico);
 	}
 
 	ren = SDL_CreateRenderer(win, -1, SDL_RENDERER_ACCELERATED | SDL_RENDERER_PRESENTVSYNC);

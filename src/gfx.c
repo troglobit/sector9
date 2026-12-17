@@ -783,6 +783,19 @@ static SDL_Texture *make_glow(void)
 	return upload_light(px, GLOW_PX, GLOW_PX);
 }
 
+/* The numeral at x, y, d inside its edge, res pixels per unit: hot at the top,
+ * with slats through the lower half, wider towards the bottom, like a setting sun. */
+static struct rgb hot(float x, float y, float d, float res)
+{
+	float v = (y - 14) / 52, band = fmodf(y - 14, 5), gap = (v - 0.42f) * 4.2f;
+	struct rgb c = v < 0.5f ? ramp((struct rgb){ 255, 246, 176 }, (struct rgb){ 255, 164, 40 }, v * 2)
+				: ramp((struct rgb){ 255, 164, 40 }, (struct rgb){ 214, 52, 44 }, v * 2 - 1);
+
+	c = ramp(c, (struct rgb){ 70, 12, 40 }, clamp01((gap - band) * res) * clamp01(band * res));
+
+	return shade(c, bevel(d, nine_dist(x - 0.4f, y - 0.4f), 0.4f, 2.2f));
+}
+
 /* Chrome word and a hot numeral, both leaning forward. */
 static SDL_Texture *make_logo(void)
 {
@@ -803,7 +816,7 @@ static SDL_Texture *make_logo(void)
 		float cast = fminf(word_dist(x - 2.2f, y - 2.6f), nine_dist(x - 2.2f, y - 2.6f));
 		float p[4] = { 0 };
 		struct rgb c;
-		float v, band, gap;
+		float v;
 
 		over(p, (struct rgb){ 60, 190, 255 }, 0.4f * expf(-fmaxf(word, 0) / 2.5f));
 		over(p, (struct rgb){ 255, 120, 30 }, 0.45f * expf(-fmaxf(nine, 0) / 3.5f));
@@ -818,14 +831,7 @@ static SDL_Texture *make_logo(void)
 		c = ramp(c, (struct rgb){ 255, 255, 255 }, clamp01(1 - fabsf(v - 0.5f) * 28));
 		over(p, shade(c, bevel(word, word_dist(x - 0.3f, y - 0.3f), 0.3f, 1)), 0.5f - word * LOGO_RES);
 
-		v = (y - 14) / 52;
-		c = v < 0.5f ? ramp((struct rgb){ 255, 246, 176 }, (struct rgb){ 255, 164, 40 }, v * 2)
-			     : ramp((struct rgb){ 255, 164, 40 }, (struct rgb){ 214, 52, 44 }, v * 2 - 1);
-		/* slats through the lower half, wider towards the bottom, like a setting sun */
-		band = fmodf(y - 14, 5);
-		gap = (v - 0.42f) * 4.2f;
-		c = ramp(c, (struct rgb){ 70, 12, 40 }, clamp01((gap - band) * LOGO_RES) * clamp01(band * LOGO_RES));
-		over(p, shade(c, bevel(nine, nine_dist(x - 0.4f, y - 0.4f), 0.4f, 2.2f)), 0.5f - nine * LOGO_RES);
+		over(p, hot(x, y, nine, LOGO_RES), 0.5f - nine * LOGO_RES);
 
 		put(&px[i * 4], shade((struct rgb){ p[0], p[1], p[2] }, p[3] > 0 ? 1 / p[3] : 0), p[3]);
 		put(&mask[i * 4], (struct rgb){ 255, 255, 255 }, 0.5f - fminf(word, nine) * LOGO_RES);
@@ -834,6 +840,37 @@ static SDL_Texture *make_logo(void)
 	shine = upload_light(mask, w, h);
 
 	return upload(px, w, h, SDL_ScaleModeLinear);
+}
+
+SDL_Surface *gfx_icon(int size)
+{
+	static const float span = 72, cx = 173, cy = 39.5f;
+	SDL_Surface *s = SDL_CreateRGBSurfaceWithFormat(0, size, size, 32, SDL_PIXELFORMAT_RGBA32);
+	float k = size / span, r = span * 0.2f;
+
+	if (!s)
+		return NULL;
+
+	for (int i = 0; i < size * size; i++) {
+		float u = (i % size + 0.5f) / k - span / 2, w = (i / size + 0.5f) / k - span / 2;
+		float y = cy + w, x = cx + u - (54 - y) * SHEAR;
+		float back = shape_dist(&(struct shape){ 'b', 0, 0, { 0, 0, span / 2, span / 2, r } }, u, w);
+		float nine = nine_dist(x, y), line = fminf(seg_dist(x, y, 120, 61, 153, 61) - 0.9f,
+							      seg_dist(x, y, 126, 65.5f, 147, 65.5f) - 0.7f);
+		float p[4] = { 0 };
+		struct rgb c = ramp((struct rgb){ 14, 22, 54 }, (struct rgb){ 4, 6, 18 }, (w + span / 2) / span);
+
+		over(p, ramp(c, (struct rgb){ 60, 120, 200 }, clamp01(1 + back / 1.5f) * 0.5f), 1);
+		over(p, (struct rgb){ 255, 120, 30 }, 0.5f * expf(-fmaxf(nine, 0) / 4));
+		over(p, (struct rgb){ 96, 220, 240 }, clamp01(0.5f - line * k) * clamp01((u + 28) / 20));
+		over(p, (struct rgb){ 0, 0, 0 }, 0.55f * clamp01(0.5f - (nine_dist(x - 2.2f, y - 2.6f) - 1.1f) * k));
+		over(p, (struct rgb){ 6, 10, 26 }, 0.5f - (nine - 1.1f) * k);
+		over(p, hot(x, y, nine, k), 0.5f - nine * k);
+
+		put((Uint8 *)s->pixels + i * 4, (struct rgb){ p[0], p[1], p[2] }, 0.5f - back * k);
+	}
+
+	return s;
 }
 
 /* Glyphs drawn for one size on screen, k real pixels per font pixel. */

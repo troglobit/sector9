@@ -1,4 +1,6 @@
 # SPDX-License-Identifier: ISC
+ICONS      = 16 22 24 32 48 64 128 256 512
+
 SDL_CFLAGS := $(shell pkg-config --cflags sdl2 SDL2_mixer)
 SDL_LIBS   := $(shell pkg-config --libs sdl2 SDL2_mixer)
 
@@ -14,6 +16,15 @@ sector9: $(OBJS)
 	$(CC) $(LDFLAGS) -o $@ $^ $(LDLIBS)
 
 $(OBJS): src/game.h
+
+# The icons in data/icons are checked in.  This draws them again with the
+# game's own --icon hook; it needs ImageMagick for the PNGs.
+icons: sector9
+	set -e; for n in $(ICONS); do \
+		./sector9 --icon $$n --shot data/icons/sector9-$$n.bmp; \
+		convert data/icons/sector9-$$n.bmp -strip data/icons/sector9-$$n.png; \
+		$(RM) data/icons/sector9-$$n.bmp; \
+	done
 
 clean:
 	$(RM) sector9 $(OBJS) tools/vocoder
@@ -35,4 +46,4 @@ voices: tools/vocoder
 	mkdir -p voice
 	set -e; for w in $(WORDS); do tools/voice.sh $(VOICE) $$w; done
 
-.PHONY: all clean voices
+.PHONY: all icons clean voices

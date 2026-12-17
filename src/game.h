@@ -73,6 +73,8 @@ void gfx_glow(float x, float y, float r, SDL_Color c);
 void gfx_plate(int id, int theme, float x, float y, SDL_Color tint);
 void gfx_rect(float x, float y, float w, float h, SDL_Color c);
 void gfx_logo(float y, int frame);
+/* The big nine on a dark tile, size by size pixels, for the window and menus. */
+SDL_Surface *gfx_icon(int size);
 /* x < 0 centers the text */
 void gfx_text(float x, float y, int scale, SDL_Color c, const char *fmt, ...)
 	__attribute__((format(printf, 5, 6)));
