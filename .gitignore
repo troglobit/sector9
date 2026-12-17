@@ -3,3 +3,8 @@
 CLAUDE.md
 /tools/vocoder
 *.mp4
+/debian/.debhelper/
+/debian/sector9/
+/debian/debhelper-build-stamp
+/debian/files
+/debian/*.substvars

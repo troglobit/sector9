@@ -43,6 +43,10 @@ uninstall:
 	$(RM) $(DESTDIR)$(datadir)/metainfo/$(APPID).metainfo.xml
 	$(RM) $(foreach n,$(ICONS),$(DESTDIR)$(datadir)/icons/hicolor/$(n)x$(n)/apps/sector9.png)
 
+# The .deb lands in the parent directory, as dpkg-buildpackage does
+deb:
+	dpkg-buildpackage -b -us -uc
+
 # The icons in data/icons are checked in.  This draws them again with the
 # game's own --icon hook; it needs ImageMagick for the PNGs.
 icons: sector9
@@ -72,4 +76,4 @@ voices: tools/vocoder
 	mkdir -p voice
 	set -e; for w in $(WORDS); do tools/voice.sh $(VOICE) $$w; done
 
-.PHONY: all install uninstall icons clean voices
+.PHONY: all install uninstall deb icons clean voices

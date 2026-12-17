@@ -1,0 +1,31 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: sector9
+Source: https://github.com/troglobit/sector9
+
+Files: *
+Copyright: 2026 Joachim Wiberg <troglobit@gmail.com>
+License: ISC
+Comment: The samples in voice/ were made with the Piper voice
+ en_US-joe-medium, released as CC0.
+
+Files: music/title.mod
+Copyright: Phenomena
+License: other
+ "Enigma" by Phenomena, from The Mod Archive (https://modarchive.org/).
+ It belongs to its composer and is not covered by the ISC license.  No
+ license for redistribution is known.
+
+License: ISC
+ Copyright (c) 2026  Joachim Wiberg
+ .
+ Permission to use, copy, modify, and/or distribute this software for any
+ purpose with or without fee is hereby granted, provided that the above
+ copyright notice and this permission notice appear in all copies.
+ .
+ THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+ WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+ MERCHANTABILITY AND FITNESS.  IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+ WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.

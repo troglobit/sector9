@@ -1,0 +1,26 @@
+Source: sector9
+Section: games
+Priority: optional
+Maintainer: Joachim Wiberg <troglobit@gmail.com>
+Build-Depends: debhelper-compat (= 13),
+               pkgconf | pkg-config,
+               libsdl2-dev,
+               libsdl2-mixer-dev
+Standards-Version: 4.6.2
+Rules-Requires-Root: no
+Homepage: https://github.com/troglobit/sector9
+Vcs-Browser: https://github.com/troglobit/sector9
+Vcs-Git: https://github.com/troglobit/sector9.git
+
+Package: sector9
+Architecture: any
+Depends: ${misc:Depends}, ${shlibs:Depends}
+Description: vertically scrolling shooter with a tank and a ship
+ A vertically scrolling shooter in the 16-bit tradition.  You fly one
+ craft with two shapes: a tank that drives on the ground and a ship that
+ flies above it.  Walls stop the tank and energy roofs stop the ship, so
+ you switch back and forth to get through a sector.
+ .
+ Nine sectors each end at a fortress of its own.  Clear the last one and
+ the two shapes fuse into one craft for an endless run through open
+ space.  Plays with a keyboard, a game controller or a mouse.

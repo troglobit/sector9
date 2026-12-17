@@ -53,6 +53,13 @@ That puts the game in `/usr/local`, with a menu entry, an icon and a
 man page.  `make install prefix=$HOME/.local` installs it for you
 alone, and `make uninstall`, with the same prefix, removes it.
 
+On Debian, Ubuntu and Linux Mint you can build a package instead.  It
+needs `debhelper` as well:
+
+    sudo apt install debhelper
+    make deb
+    sudo apt install ../sector9_*.deb
+
 Controls
 --------
 
