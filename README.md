@@ -180,7 +180,8 @@ kind in a sector carries its name for a moment, and the voice says it.
 The same goes for the fortress.
 
 The voice is a set of samples in the `voice` directory next to the
-binary, one `.wav` per name.  It is half human and half machine: a
+binary, or in `share/sector9` when installed, one `.wav` per name.  It
+is half human and half machine: a
 [Piper](https://github.com/OHF-Voice/piper1-gpl) voice, pitched down
 and mixed with a copy of itself run through a vocoder, with a faint
 echo.  The Piper voice is `en_US-joe-medium` from
@@ -197,7 +198,8 @@ Music
 -----
 
 Tracker modules are loaded from the `music` directory next to the
-binary, in any format SDL2_mixer can play:
+binary, or in `share/sector9` when installed, in any format SDL2_mixer
+can play:
 
 | File               | Played           |
 |--------------------|------------------|

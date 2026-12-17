@@ -2,6 +2,7 @@
 #include <ctype.h>
 #include <stdio.h>
 #include <string.h>
+#include <unistd.h>
 
 #include <SDL_mixer.h>
 
@@ -128,13 +129,21 @@ void sfx_play(int id)
 	SDL_AtomicSet(&pending[id], 1);
 }
 
-/* A file that comes with the game, next to the binary. */
+/* A file that comes with the game: next to the binary, as built, or in
+ * ../share/sector9 from it, as installed. */
 static void locate(char *path, size_t len, const char *dir, const char *name, const char *ext)
 {
-	char *base = SDL_GetBasePath();
+	static char root[512];
 
-	snprintf(path, len, "%s%s/%s.%s", base ? base : "", dir, name, ext);
-	SDL_free(base);
+	if (!root[0]) {
+		char *base = SDL_GetBasePath();
+
+		snprintf(root, sizeof(root), "%svoice", base ? base : "");
+		snprintf(root, sizeof(root), "%s%s", base ? base : "",
+			 access(root, F_OK) ? "../share/sector9/" : "");
+		SDL_free(base);
+	}
+	snprintf(path, len, "%s%s/%s.%s", root, dir, name, ext);
 }
 
 /* Loops music/<name>.mod, a missing file means silence. */
