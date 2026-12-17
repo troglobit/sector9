@@ -45,6 +45,14 @@ Requires a C compiler, make, pkg-config, SDL2 and SDL2_mixer:
     make
     ./sector9
 
+To put it in the desktop's menu of games, install it:
+
+    sudo make install
+
+That puts the game in `/usr/local`, with a menu entry, an icon and a
+man page.  `make install prefix=$HOME/.local` installs it for you
+alone, and `make uninstall`, with the same prefix, removes it.
+
 Controls
 --------
 

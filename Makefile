@@ -1,4 +1,10 @@
 # SPDX-License-Identifier: ISC
+prefix    ?= /usr/local
+bindir    ?= $(prefix)/bin
+datadir   ?= $(prefix)/share
+mandir    ?= $(datadir)/man
+pkgdatadir = $(datadir)/sector9
+APPID      = io.github.troglobit.sector9
 ICONS      = 16 22 24 32 48 64 128 256 512
 
 SDL_CFLAGS := $(shell pkg-config --cflags sdl2 SDL2_mixer)
@@ -16,6 +22,26 @@ sector9: $(OBJS)
 	$(CC) $(LDFLAGS) -o $@ $^ $(LDLIBS)
 
 $(OBJS): src/game.h
+
+install: sector9
+	install -D -m 755 sector9 $(DESTDIR)$(bindir)/sector9
+	install -d $(DESTDIR)$(pkgdatadir)/music $(DESTDIR)$(pkgdatadir)/voice
+	install -m 644 music/*.mod $(DESTDIR)$(pkgdatadir)/music/
+	install -m 644 voice/*.wav $(DESTDIR)$(pkgdatadir)/voice/
+	install -D -m 644 data/sector9.desktop $(DESTDIR)$(datadir)/applications/sector9.desktop
+	install -D -m 644 data/$(APPID).metainfo.xml $(DESTDIR)$(datadir)/metainfo/$(APPID).metainfo.xml
+	for n in $(ICONS); do \
+		install -D -m 644 data/icons/sector9-$$n.png \
+			$(DESTDIR)$(datadir)/icons/hicolor/$${n}x$$n/apps/sector9.png || exit 1; \
+	done
+	install -D -m 644 sector9.6 $(DESTDIR)$(mandir)/man6/sector9.6
+
+uninstall:
+	$(RM) $(DESTDIR)$(bindir)/sector9 $(DESTDIR)$(mandir)/man6/sector9.6
+	$(RM) -r $(DESTDIR)$(pkgdatadir)
+	$(RM) $(DESTDIR)$(datadir)/applications/sector9.desktop
+	$(RM) $(DESTDIR)$(datadir)/metainfo/$(APPID).metainfo.xml
+	$(RM) $(foreach n,$(ICONS),$(DESTDIR)$(datadir)/icons/hicolor/$(n)x$(n)/apps/sector9.png)
 
 # The icons in data/icons are checked in.  This draws them again with the
 # game's own --icon hook; it needs ImageMagick for the PNGs.
@@ -46,4 +72,4 @@ voices: tools/vocoder
 	mkdir -p voice
 	set -e; for w in $(WORDS); do tools/voice.sh $(VOICE) $$w; done
 
-.PHONY: all icons clean voices
+.PHONY: all install uninstall icons clean voices

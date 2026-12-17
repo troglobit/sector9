@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Sector Nine
+GenericName=Vertical Shooter
+Comment=Fly a craft that morphs between a tank and a ship
+Exec=sector9
+Icon=sector9
+Terminal=false
+Categories=Game;ArcadeGame;
+Keywords=shooter;shmup;arcade;retro;tank;
+StartupWMClass=sector9

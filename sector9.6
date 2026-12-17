@@ -1,0 +1,104 @@
+.\" SPDX-License-Identifier: ISC
+.Dd December 17, 2026
+.Dt SECTOR9 6
+.Os
+.Sh NAME
+.Nm sector9
+.Nd vertically scrolling shooter with a tank and a ship
+.Sh SYNOPSIS
+.Nm
+.Op Fl dfh
+.Op Fl b Ar sector
+.Op Fl m Ar mode
+.Sh DESCRIPTION
+.Nm
+is a vertically scrolling shooter.
+You fly one craft with two shapes: a tank that drives on the ground and
+a ship that flies above it.
+Walls stop the tank and energy roofs stop the ship.
+The ship's guns reach aircraft and the gun towers on their raised
+blocks, the tank's gun reaches the vehicles on the ground.
+Shots from ground vehicles only hit the tank, shots from aircraft and
+towers only hit the ship.
+.Pp
+Each of the nine sectors ends at a fortress, whose core is shielded
+until all of its towers are shot down from the air.
+Clearing sector nine fuses the tank and the ship into one craft, which
+flies on through open space until it runs out of lives.
+.Sh OPTIONS
+.Bl -tag -width Ds
+.It Fl b , -boss Ar sector
+Start at the fortress of
+.Ar sector ,
+1 to 9, to look at it or practise.
+10 to 18 are the laps beyond sector nine.
+.It Fl d , -demo
+Let the game play itself.
+.It Fl f , -fullscreen
+Start in fullscreen.
+.It Fl h , -help
+Show a summary of the options.
+.It Fl m , -mouse Ar mode
+Mouse steering:
+.Cm marker ,
+the craft heads for a marker and stops there, or
+.Cm direct ,
+the craft moves as the mouse does and stops with it.
+.El
+.Sh CONTROLS
+The game is made for a one-button joystick: hold fire to shoot, wiggle
+the stick quickly (left-right-left or up-down-up) to morph between tank
+and ship.
+.Bl -tag -width "Arrows or WASD"
+.It Arrows or WASD
+Move
+.It Z or Ctrl
+Fire
+.It Space or X
+Morph
+.It P
+Pause
+.It M
+Switch mouse steering between marker and direct
+.It - and +
+Mouse speed
+.It F or F11
+Toggle fullscreen
+.It Esc
+Back to the title screen, quit from there
+.El
+.Pp
+With a game controller, the stick or d-pad moves, A fires and B morphs.
+With a mouse, click in the window to capture the pointer; pausing lets
+it go.
+The left button fires and the right one morphs.
+.Sh FILES
+.Bl -tag -width Ds
+.It Pa ~/.local/share/sector9/
+The high score and the mouse settings, saved on quit.
+.It Pa /usr/share/sector9/music/
+Tracker modules:
+.Pa title.mod
+on the title screen,
+.Pa sector.mod
+while playing.
+A missing file means silence.
+.It Pa /usr/share/sector9/voice/
+The spoken names, one
+.Pa .wav
+each.
+.El
+.Pp
+The
+.Pa music
+and
+.Pa voice
+directories are looked for next to the binary first, so the game runs
+from where it was built, then in
+.Pa ../share/sector9
+from the binary.
+.Sh AUTHORS
+.An Joachim Wiberg
+.Sh BUGS
+Report bugs at
+.Lk https://github.com/troglobit/sector9/issues

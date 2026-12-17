@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.troglobit.sector9</id>
+  <name>Sector Nine</name>
+  <summary>Vertically scrolling shooter with a tank and a ship</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>ISC</project_license>
+  <developer id="io.github.troglobit">
+    <name>Joachim Wiberg</name>
+  </developer>
+  <description>
+    <p>
+      A vertically scrolling shooter in the 16-bit tradition.  You fly
+      one craft with two shapes: a tank that drives on the ground and a
+      ship that flies above it.  Walls stop the tank and energy roofs
+      stop the ship, so you switch back and forth to get through a
+      sector.
+    </p>
+    <p>
+      Nine sectors each end at a fortress of its own.  Clear the last
+      one and the two shapes fuse into one craft for an endless run
+      through open space.  All graphics and sound effects are made in
+      code and drawn at the resolution of the window.
+    </p>
+    <p>
+      Plays with a keyboard, a game controller or a mouse.  It is made
+      for a one-button joystick: hold fire to shoot, wiggle the stick
+      to morph.
+    </p>
+  </description>
+  <launchable type="desktop-id">sector9.desktop</launchable>
+  <url type="homepage">https://github.com/troglobit/sector9</url>
+  <url type="bugtracker">https://github.com/troglobit/sector9/issues</url>
+  <screenshots>
+    <screenshot type="default">
+      <caption>The title screen</caption>
+      <image>https://raw.githubusercontent.com/troglobit/sector9/main/screenshots/title.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>The ship shooting down a gun tower</caption>
+      <image>https://raw.githubusercontent.com/troglobit/sector9/main/screenshots/play.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Under an energy roof only the tank gets through</caption>
+      <image>https://raw.githubusercontent.com/troglobit/sector9/main/screenshots/tank.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>The fortress of sector nine</caption>
+      <image>https://raw.githubusercontent.com/troglobit/sector9/main/screenshots/final.png</image>
+    </screenshot>
+  </screenshots>
+  <categories>
+    <category>Game</category>
+    <category>ArcadeGame</category>
+  </categories>
+  <content_rating type="oars-1.1">
+    <content_attribute id="violence-fantasy">mild</content_attribute>
+  </content_rating>
+  <supports>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <control>gamepad</control>
+  </supports>
+  <releases>
+    <release version="1.0.0" date="2026-12-17"/>
+  </releases>
+</component>
