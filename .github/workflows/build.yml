@@ -53,9 +53,23 @@ jobs:
           name: appimage-${{ matrix.arch }}
           path: Sector_Nine-*.AppImage
 
+  windows:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build the Windows zip
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential gcc-mingw-w64-x86-64 pkg-config wget unzip zip
+          make windows
+      - uses: actions/upload-artifact@v7
+        with:
+          name: windows
+          path: Sector_Nine-*-win64.zip
+
   release:
     if: startsWith(github.ref, 'refs/tags/v')
-    needs: [deb, appimage]
+    needs: [deb, appimage, windows]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -76,3 +90,4 @@ jobs:
           files: |
             sector9_*.deb
             Sector_Nine-*.AppImage
+            Sector_Nine-*-win64.zip
