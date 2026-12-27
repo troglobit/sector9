@@ -52,10 +52,14 @@ mkdir -p src-copy/src
 cp "$top/Makefile" src-copy/
 cp "$top"/src/*.[ch] src-copy/src/
 
+# The icon Explorer shows for sector9.exe, linked in by way of LDLIBS
+echo "1 ICON \"$top/data/icons/sector9.ico\"" | $HOST-windres -o icon.o
+
 # The .pc files name the directory SDL was built in, so pkg-config has to
 # work out the prefix from where they are now
 PKG_CONFIG="pkg-config --define-prefix" \
 PKG_CONFIG_LIBDIR="$sdl/lib/pkgconfig:$mixer/lib/pkgconfig" \
+LDLIBS="$work/icon.o" \
 	make -C src-copy -j"$(nproc)" sector9 CC=$HOST-gcc LDFLAGS="-s -static-libgcc"
 
 mkdir "$out"
