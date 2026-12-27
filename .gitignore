@@ -5,6 +5,7 @@ CLAUDE.md
 *.mp4
 /build/
 *.AppImage
+/Sector_Nine-*.zip
 /debian/.debhelper/
 /debian/sector9/
 /debian/debhelper-build-stamp

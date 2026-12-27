@@ -2,12 +2,13 @@
   <img src="screenshots/title.png" width="640" alt="The title screen of Sector Nine">
 </p>
 
-A vertically scrolling shooter for Linux in the 16-bit tradition.  You
-fly one craft with two shapes: a tank that drives on the ground and a
-ship that flies above it.  Walls stop the tank and energy roofs stop
-the ship.  The ship's guns reach aircraft and the gun towers that stand
-on raised blocks.  The tank's gun reaches the vehicles on the ground.
-You switch back and forth to get through a sector.
+A vertically scrolling shooter for Linux and Windows in the 16-bit
+tradition.  You fly one craft with two shapes: a tank that drives on
+the ground and a ship that flies above it.  Walls stop the tank and
+energy roofs stop the ship.  The ship's guns reach aircraft and the gun
+towers that stand on raised blocks.  The tank's gun reaches the
+vehicles on the ground.  You switch back and forth to get through a
+sector.
 
 All graphics and sound effects are generated in code.  Sprites, tiles
 and text are drawn from shapes at the resolution of the window, so the
@@ -36,6 +37,23 @@ picture stays sharp at any size.
   </tr>
 </table>
 
+Download
+--------
+
+The [releases page](https://github.com/troglobit/sector9/releases) has
+the game ready to run:
+
+ - A `.deb` for Debian, Ubuntu and Linux Mint.  Install it with
+   `sudo apt install ./sector9_*_amd64.deb`
+ - `Sector_Nine-*.AppImage` for other Linux systems, x86_64 or aarch64.
+   Make the file executable and run it
+ - `Sector_Nine-*-win64.zip` for 64-bit Windows.  Unpack it and run
+   `sector9.exe`
+
+Windows does not know the program, so the first time it may stop it
+with "Windows protected your PC".  Click "More info" and then "Run
+anyway".
+
 Building
 --------
 
@@ -63,6 +81,15 @@ needs `debhelper` as well:
 `make appimage` builds an AppImage, one file that runs on most Linux
 systems without installing anything.  It builds its own SDL2 and
 SDL2_mixer to bundle; `tools/appimage.sh` lists what it needs.
+
+`make windows` cross-builds a zip for 64-bit Windows: the game, its
+DLLs, music and voices in one folder, to unpack and run.  Wine runs it
+too, so it can be tried from Linux:
+
+    sudo apt install gcc-mingw-w64-x86-64 wine
+    make windows
+    unzip Sector_Nine-*-win64.zip
+    wine Sector_Nine-*/sector9.exe
 
 Controls
 --------

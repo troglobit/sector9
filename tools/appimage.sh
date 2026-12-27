@@ -14,6 +14,7 @@ set -e
 
 SDL=2.32.8
 MIXER=2.8.1
+RUNTIME=20251108
 ARCH=${ARCH:-$(uname -m)}
 VERSION=$(sed -n '1s/.*(\(.*\)).*/\1/p' debian/changelog)
 NAME=Sector_Nine-$VERSION-$ARCH.AppImage
@@ -24,22 +25,28 @@ stage=$work/stage
 app=$work/AppDir
 jobs=$(nproc)
 
+# What is downloaded ends up in the AppImage, so each file has to match
+# its SHA-256.  Update them together with SDL, MIXER and RUNTIME above.
 fetch()
 {
 	[ -f "$work/$2" ] || wget -q -O "$work/$2" "$1/$2"
-	tar -C "$work" -xzf "$work/$2"
+	echo "$3  $work/$2" | sha256sum -c --quiet - || { rm -f "$work/$2"; exit 1; }
 }
 
 mkdir -p "$work"
 cd "$work"
 
 if [ ! -f "$stage/lib/libSDL2-2.0.so.0" ]; then
-	fetch https://github.com/libsdl-org/SDL/releases/download/release-$SDL SDL2-$SDL.tar.gz
+	fetch https://github.com/libsdl-org/SDL/releases/download/release-$SDL SDL2-$SDL.tar.gz \
+		0ca83e9c9b31e18288c7ec811108e58bac1f1bb5ec6577ad386830eac51c787e
+	tar -xzf SDL2-$SDL.tar.gz
 	(cd SDL2-$SDL && ./configure --prefix="$stage" --disable-static && make -j"$jobs" && make install)
 fi
 
 if [ ! -f "$stage/lib/libSDL2_mixer-2.0.so.0" ]; then
-	fetch https://github.com/libsdl-org/SDL_mixer/releases/download/release-$MIXER SDL2_mixer-$MIXER.tar.gz
+	fetch https://github.com/libsdl-org/SDL_mixer/releases/download/release-$MIXER SDL2_mixer-$MIXER.tar.gz \
+		cb760211b056bfe44f4a1e180cc7cb201137e4d1572f2002cc1be728efd22660
+	tar -xzf SDL2_mixer-$MIXER.tar.gz
 	(cd SDL2_mixer-$MIXER && PKG_CONFIG_PATH="$stage/lib/pkgconfig" ./configure \
 		--prefix="$stage" --disable-static \
 		--disable-music-midi --disable-music-opus --disable-music-wavpack \
@@ -80,8 +87,12 @@ exec "$HERE/usr/bin/sector9" "$@"
 EOF
 chmod +x "$app/AppRun"
 
-[ -f "runtime-$ARCH" ] || \
-	wget -q https://github.com/AppImage/type2-runtime/releases/download/continuous/"runtime-$ARCH"
+case $ARCH in
+x86_64)  sum=2fca8b443c92510f1483a883f60061ad09b46b978b2631c807cd873a47ec260d ;;
+aarch64) sum=00cbdfcf917cc6c0ff6d3347d59e0ca1f7f45a6df1a428a0d6d8a78664d87444 ;;
+*)       echo "No runtime checksum for $ARCH" >&2; exit 1 ;;
+esac
+fetch https://github.com/AppImage/type2-runtime/releases/download/$RUNTIME "runtime-$ARCH" $sum
 rm -f app.squashfs
 mksquashfs "$app" app.squashfs -root-owned -noappend -comp zstd -quiet
 cat "runtime-$ARCH" app.squashfs > "$top/$NAME"
