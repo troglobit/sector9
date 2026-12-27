@@ -7,8 +7,9 @@ pkgdatadir = $(datadir)/sector9
 APPID      = io.github.troglobit.sector9
 ICONS      = 16 22 24 32 48 64 128 256 512
 
-SDL_CFLAGS := $(shell pkg-config --cflags sdl2 SDL2_mixer)
-SDL_LIBS   := $(shell pkg-config --libs sdl2 SDL2_mixer)
+PKG_CONFIG ?= pkg-config
+SDL_CFLAGS := $(shell $(PKG_CONFIG) --cflags sdl2 SDL2_mixer)
+SDL_LIBS   := $(shell $(PKG_CONFIG) --libs sdl2 SDL2_mixer)
 
 CFLAGS ?= -O2 -g
 CFLAGS += -std=gnu11 -Wall -Wextra $(SDL_CFLAGS)
@@ -50,6 +51,10 @@ deb:
 appimage:
 	tools/appimage.sh
 
+# Cross-built with mingw-w64, see tools/windows.sh
+windows:
+	tools/windows.sh
+
 # The icons in data/icons are checked in.  This draws them again with the
 # game's own --icon hook; it needs ImageMagick for the PNGs.
 icons: sector9
@@ -79,4 +84,4 @@ voices: tools/vocoder
 	mkdir -p voice
 	set -e; for w in $(WORDS); do tools/voice.sh $(VOICE) $$w; done
 
-.PHONY: all install uninstall deb appimage icons clean voices
+.PHONY: all install uninstall deb appimage windows icons clean voices

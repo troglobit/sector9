@@ -64,6 +64,15 @@ needs `debhelper` as well:
 systems without installing anything.  It builds its own SDL2 and
 SDL2_mixer to bundle; `tools/appimage.sh` lists what it needs.
 
+`make windows` cross-builds a zip for 64-bit Windows: the game, its
+DLLs, music and voices in one folder, to unpack and run.  Wine runs it
+too, so it can be tried from Linux:
+
+    sudo apt install gcc-mingw-w64-x86-64 wine
+    make windows
+    unzip Sector_Nine-*-win64.zip
+    wine Sector_Nine-*/sector9.exe
+
 Controls
 --------
 
