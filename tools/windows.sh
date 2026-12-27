@@ -24,17 +24,23 @@ sdl=$work/SDL2-$SDL/$HOST
 mixer=$work/SDL2_mixer-$MIXER/$HOST
 out=$work/$DIR
 
+# The DLLs in these go into the zip as they are, so each download has to
+# match its SHA-256.  Update them together with SDL and MIXER above.
 fetch()
 {
 	[ -f "$work/$2" ] || wget -q -O "$work/$2" "$1/$2"
+	echo "$3  $work/$2" | sha256sum -c --quiet - || { rm -f "$work/$2"; exit 1; }
 }
 
 mkdir -p "$work"
 cd "$work"
 
-fetch https://github.com/libsdl-org/SDL/releases/download/release-$SDL SDL2-devel-$SDL-mingw.tar.gz
-fetch https://github.com/libsdl-org/SDL_mixer/releases/download/release-$MIXER SDL2_mixer-devel-$MIXER-mingw.tar.gz
-fetch https://github.com/libsdl-org/SDL_mixer/releases/download/release-$MIXER SDL2_mixer-$MIXER-win32-x64.zip
+fetch https://github.com/libsdl-org/SDL/releases/download/release-$SDL SDL2-devel-$SDL-mingw.tar.gz \
+	f590b3707689562483ded05bf15eaf0f5d33eb97f49d0fd3b894225fe17cc52b
+fetch https://github.com/libsdl-org/SDL_mixer/releases/download/release-$MIXER SDL2_mixer-devel-$MIXER-mingw.tar.gz \
+	b6c98eecd308aa9922ede0aac466bb5dea6c3e9b9b59dd496009f778c90d83d7
+fetch https://github.com/libsdl-org/SDL_mixer/releases/download/release-$MIXER SDL2_mixer-$MIXER-win32-x64.zip \
+	ddd4454f9157a01259ac0fd6d9a99663305a358f19f828867064a2186b0f198f
 tar -xzf SDL2-devel-$SDL-mingw.tar.gz
 tar -xzf SDL2_mixer-devel-$MIXER-mingw.tar.gz
 rm -rf runtime
